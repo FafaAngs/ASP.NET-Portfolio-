@@ -22,10 +22,34 @@
         }
     });
 
+    // Keep the loading screen from remaining visible if a non-critical asset is slow.
+    setTimeout(function () {
+        $("#preloder").stop(true, true).fadeOut(300);
+    }, 2500);
+
   
     $('.set-bg').each(function () {
         var bg = $(this).data('setbg');
         $(this).css('background-image', 'url(' + bg + ')');
+    });
+
+    $('.certificate-lightbox').magnificPopup({
+        type: 'image',
+        gallery: { enabled: true },
+        closeOnBgClick: true,
+        enableEscapeKey: true,
+        showCloseBtn: true,
+        closeBtnInside: false,
+        image: { titleSrc: 'data-title' }
+    });
+
+    $('.project-lightbox').magnificPopup({
+        type: 'image',
+        closeOnBgClick: true,
+        enableEscapeKey: true,
+        showCloseBtn: true,
+        closeBtnInside: false,
+        image: { titleSrc: function () { return this.el.attr('aria-label'); } }
     });
 
  
