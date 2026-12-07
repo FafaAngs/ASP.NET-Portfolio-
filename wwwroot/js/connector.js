@@ -43,15 +43,6 @@
         image: { titleSrc: 'data-title' }
     });
 
-    $('.project-lightbox').magnificPopup({
-        type: 'image',
-        closeOnBgClick: true,
-        enableEscapeKey: true,
-        showCloseBtn: true,
-        closeBtnInside: false,
-        image: { titleSrc: function () { return this.el.attr('aria-label'); } }
-    });
-
  
 
   
