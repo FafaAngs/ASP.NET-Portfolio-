@@ -43,6 +43,43 @@
         image: { titleSrc: 'data-title' }
     });
 
+    $('.project-media').each(function () {
+        var $preview = $(this);
+        var images = $preview.find('img').map(function () {
+            return {
+                src: this.src,
+                title: this.alt
+            };
+        }).get();
+
+        if (!images.length) {
+            return;
+        }
+
+        function openGallery() {
+            $.magnificPopup.open({
+                items: images,
+                type: 'image',
+                gallery: { enabled: images.length > 1 },
+                closeOnBgClick: true,
+                enableEscapeKey: true,
+                showCloseBtn: true,
+                closeBtnInside: false,
+                image: { titleSrc: 'title' }
+            });
+        }
+
+        $preview
+            .attr({ role: 'button', tabindex: 0, 'aria-label': 'Open project images' })
+            .on('click', openGallery)
+            .on('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openGallery();
+                }
+            });
+    });
+
  
 
   

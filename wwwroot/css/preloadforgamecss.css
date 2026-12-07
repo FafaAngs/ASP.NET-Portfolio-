@@ -1,32 +1,23 @@
 #preloder {
   position: fixed;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
+  inset: 0;
   z-index: 999999;
-  background: #000;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 17, 13, .96);
 }
 
 .loader {
-  width: 100px;  
-  height: 100px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  position: relative;
-  top: 50%;
-  left: 50%;
-  margin-top: -50px;  
-  margin-left: -50px;
-  background: conic-gradient(
-    #32cd32 0%,   
-    #00b300 25%,  
-    #ff8c00 50%,  
-    #ff4500 75%, 
-    #ff8c00 100%  
-  );
-  animation: rotate 2s linear infinite; 
-  box-shadow: 0 0 20px rgba(50, 205, 50, 0.8), 0 0 20px rgba(255, 140, 0, 0.6); 
+  border: 4px solid rgba(255,255,255,.18);
+  border-top-color: #b8f36b;
+  animation: game-loader-spin .8s linear infinite;
+  box-shadow: 0 0 18px rgba(184,243,107,.22);
 }
+
+@keyframes game-loader-spin { to { transform: rotate(360deg); } }
 .stylish-link {
             display: inline-block; 
             font-size: 24px;

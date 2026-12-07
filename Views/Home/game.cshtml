@@ -14,8 +14,8 @@
     <title> Angilbert 2048 Game </title>
 
  
-    <link rel="stylesheet" href="@Url.Content("~/css/gamecss.css")" />
-    <link rel="stylesheet" href="@Url.Content("~/css/preloadforgamecss.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/gamecss.css")" asp-append-version="true" />
+    <link rel="stylesheet" href="@Url.Content("~/css/preloadforgamecss.css")" asp-append-version="true" />
 
    
 
@@ -41,7 +41,17 @@
  
     <script src="@Url.Content("~/js/logic.js")"></script>
     <script src="@Url.Content("~/js/jquery-3.3.1.min.js")"></script>
-    <script src="@Url.Content("~/js/connector.js")"></script>
+    <script src="@Url.Content("~/js/connector.js")" asp-append-version="true"></script>
+    <script>
+        window.addEventListener('load', function () {
+            var preloader = document.getElementById('preloder');
+            if (preloader) preloader.style.display = 'none';
+        });
+        window.setTimeout(function () {
+            var preloader = document.getElementById('preloder');
+            if (preloader) preloader.style.display = 'none';
+        }, 1800);
+    </script>
     <br>
     <div class="center-container">
         <a href="/Home/Index" target="" class="stylish-link">
